@@ -1,0 +1,89 @@
+project:
+  name: retail-lakehouse
+  environment: dev
+
+generation:
+  seed: 42
+  locale: en_IN
+  timezone: UTC
+  reference_timestamp: "2026-12-03T00:00:00Z"
+
+customers:
+  initial_count: 100
+  id_prefix: CUST
+  id_padding: 8
+  registration_history_days: 730
+
+  statuses:
+    ACTIVE: 0.90
+    INACTIVE: 0.10
+
+orders:
+  initial_count: 1000
+  incremental_count: 100
+  records_per_file: 250
+
+  id_prefix: ORD
+  id_padding: 10
+
+  currency: INR
+  history_days: 90
+
+  quantity:
+    min: 1
+    max: 5
+
+  discount:
+    min_percentage: 0
+    max_percentage: 20
+
+  categories:
+    Electronics:
+      weight: 0.20
+      min_price: 500
+      max_price: 50000
+
+    Clothing:
+      weight: 0.25
+      min_price: 200
+      max_price: 5000
+
+    Grocery:
+      weight: 0.30
+      min_price: 20
+      max_price: 2000
+
+    Home:
+      weight: 0.15
+      min_price: 100
+      max_price: 10000
+
+    Sports:
+      weight: 0.10
+      min_price: 200
+      max_price: 15000
+
+  payment_methods:
+    UPI: 0.50
+    CARD: 0.25
+    CASH: 0.15
+    NET_BANKING: 0.10
+
+  statuses:
+    PLACED: 0.10
+    SHIPPED: 0.15
+    DELIVERED: 0.65
+    CANCELLED: 0.07
+    RETURNED: 0.03
+
+storage:
+  local:
+    customers: data/customers
+    orders: data/orders
+    state: data/state/generator_state.json
+
+  databricks:
+    profile: retail-dev
+    catalog: retail_poc
+    schema: landing
+    volume: source_data
