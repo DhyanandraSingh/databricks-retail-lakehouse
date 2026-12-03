@@ -3,15 +3,13 @@ resource "databricks_catalog" "retail" {
   comment = "Retail Lakehouse POC catalog"
 
   properties = {
-    project     = "retail-lakehouse"
-    environment = "dev"
+    project     = var.project_name
+    environment = var.environment
     managed_by  = "terraform"
   }
 
   lifecycle {
     prevent_destroy = true
-    ignore_changes = [
-      storage_root
-    ]
+    ignore_changes  = [storage_root]
   }
 }

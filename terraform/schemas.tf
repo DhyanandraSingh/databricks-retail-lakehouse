@@ -15,7 +15,8 @@ resource "databricks_schema" "retail" {
   comment      = each.value
 
   properties = {
-    environment = "dev"
+    project     = var.project_name
+    environment = var.environment
     managed_by  = "terraform"
     layer       = each.key
   }
