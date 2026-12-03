@@ -18,7 +18,6 @@ resources:
         retail.source_volume: ${var.source_volume}
         retail.environment: ${var.environment}
         retail.pipeline_path: ${workspace.file_path}/src/pipelines
-      
       libraries:
         - file:
             path: ../src/pipelines/bronze/customers.py

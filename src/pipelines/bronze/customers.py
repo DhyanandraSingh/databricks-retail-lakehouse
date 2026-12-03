@@ -53,5 +53,3 @@ def customers():
     )
 
     return add_ingestion_metadata(df)
-
-

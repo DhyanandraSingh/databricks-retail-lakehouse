@@ -20,7 +20,7 @@ variables:
   bronze_schema:
     description: Bronze layer schema
     default: bronze
-  
+    
   silver_schema:
     description: Silver layer schema
     default: silver
