@@ -46,3 +46,8 @@ override.tf.json
 # OS-generated files
 .DS_Store
 Thumbs.db
+
+# Generated synthetic datasets
+/data/customers/*.csv
+/data/orders/*.json
+/data/state/*.json
