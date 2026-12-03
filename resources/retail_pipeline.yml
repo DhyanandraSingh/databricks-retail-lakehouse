@@ -1,0 +1,26 @@
+resources:
+  pipelines:
+    retail_pipeline:
+      name: ${var.pipeline_name}
+
+      catalog: ${var.catalog_name}
+      schema: ${var.bronze_schema}
+
+      serverless: true
+      continuous: false
+      channel: CURRENT
+
+      configuration:
+        retail.catalog: ${var.catalog_name}
+        retail.bronze_schema: ${var.bronze_schema}
+        retail.silver_schema: ${var.silver_schema}
+        retail.gold_schema: ${var.gold_schema}
+        retail.source_volume: ${var.source_volume}
+        retail.environment: ${var.environment}
+        retail.pipeline_path: ${workspace.file_path}/src/pipelines
+      libraries:
+        - file:
+            path: ../src/pipelines/bronze/customers.py
+
+        - file:
+            path: ../src/pipelines/bronze/orders.py
