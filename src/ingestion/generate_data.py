@@ -94,7 +94,7 @@ def write_orders(
         else:
             atomic_write(
                 path,
-                lambda file, content=content: file.write(content),
+                lambda file, content=content: file.write(content)
             )
 
         files.append(path)
@@ -206,7 +206,9 @@ def run_generation(
 
         last_customer_id = state.last_customer_id
 
-    reference_time = datetime.fromisoformat(pending["reference_timestamp"])
+    reference_time = datetime.fromisoformat(
+        pending["reference_timestamp"]
+    )
 
     orders = generate_orders(
         config=config,
