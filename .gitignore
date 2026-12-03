@@ -5,6 +5,10 @@ __pycache__/
 .ruff_cache/
 *.pyc
 
+# Python coverage
+.coverage
+htmlcov/
+
 # Terraform
 .terraform/
 *.tfstate
@@ -12,6 +16,14 @@ __pycache__/
 *.tfvars
 *.tfplan
 crash.log
+
+# Terraform additional exclusions
+*.tfvars.json
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
 # Databricks
 .databricks/
@@ -23,3 +35,14 @@ crash.log
 
 # IDE
 .vscode/
+
+# Environment configuration templates
+!.env.example
+!*.tfvars.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
