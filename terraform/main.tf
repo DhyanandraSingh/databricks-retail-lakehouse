@@ -9,4 +9,7 @@ module "unity_catalog" {
     environment = var.environment
     managed_by  = "terraform"
   }
+
+  schemas = var.schemas
+  volumes = var.volumes
 }

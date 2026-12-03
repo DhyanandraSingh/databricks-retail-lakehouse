@@ -35,3 +35,18 @@ variable "project_name" {
   type        = string
   default     = "retail-lakehouse"
 }
+variable "schemas" {
+  description = "Project schema definitions"
+  type = map(object({
+    comment = string
+  }))
+}
+
+variable "volumes" {
+  description = "Project managed volume definitions"
+  type = map(object({
+    schema_name = string
+    comment     = string
+  }))
+  default = {}
+}

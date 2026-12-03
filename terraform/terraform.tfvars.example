@@ -1,0 +1,27 @@
+catalog_name        = "retail_poc"
+environment         = "dev"
+project_name        = "retail-lakehouse"
+databricks_profile   = "retail-dev"
+databricks_auth_type = "databricks-cli"
+
+schemas = {
+  landing = {
+    comment = "Raw source files"
+  }
+  bronze = {
+    comment = "Raw ingested datasets"
+  }
+  silver = {
+    comment = "Cleansed and validated datasets"
+  }
+  gold = {
+    comment = "Business-ready aggregated datasets"
+  }
+}
+
+volumes = {
+  source_data = {
+    schema_name = "landing"
+    comment     = "Landing volume for retail source files"
+  }
+}
