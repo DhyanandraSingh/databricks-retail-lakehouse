@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# Databricks
+.databricks/
+.databrickscfg
+
+# Credentials
+.env
+.env.*
+
+# IDE
+.vscode/
