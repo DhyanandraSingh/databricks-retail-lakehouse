@@ -1,0 +1,47 @@
+bundle:
+  name: retail-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog_name:
+    description: Unity Catalog catalog name
+    default: retail_poc
+
+  environment:
+    description: Deployment environment
+    default: dev
+
+  source_volume:
+    description: Source data volume path
+    default: /Volumes/retail_poc/landing/source_data
+
+  bronze_schema:
+    description: Bronze layer schema
+    default: bronze
+  
+  silver_schema:
+    description: Silver layer schema
+    default: silver
+
+  gold_schema:
+    description: Gold layer schema
+    default: gold
+
+  pipeline_name:
+    description: Retail Lakehouse pipeline name
+    default: retail-lakehouse-pipeline
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+    workspace:
+      profile: retail-dev
+
+    variables:
+      catalog_name: retail_poc
+      environment: dev
+      source_volume: /Volumes/retail_poc/landing/source_data
