@@ -25,3 +25,7 @@ volumes = {
     comment     = "Landing volume for retail source files"
   }
 }
+
+catalog_grants = {
+  "account users" = ["BROWSE"]
+}

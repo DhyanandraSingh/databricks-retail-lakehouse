@@ -13,3 +13,10 @@ module "unity_catalog" {
   schemas = var.schemas
   volumes = var.volumes
 }
+
+module "access_control" {
+  source = "./modules/access_control"
+
+  catalog_name   = module.unity_catalog.catalog_name
+  catalog_grants = var.catalog_grants
+}

@@ -50,3 +50,9 @@ variable "volumes" {
   }))
   default = {}
 }
+
+variable "catalog_grants" {
+  description = "Catalog-level access policies"
+  type        = map(set(string))
+  default     = {}
+}
