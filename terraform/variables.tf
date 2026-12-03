@@ -56,3 +56,15 @@ variable "catalog_grants" {
   type        = map(set(string))
   default     = {}
 }
+
+variable "schema_grants" {
+  description = "Schema-level access policies"
+  type        = map(map(set(string)))
+  default     = {}
+}
+
+variable "volume_grants" {
+  description = "Volume-level access policies"
+  type        = map(map(set(string)))
+  default     = {}
+}
