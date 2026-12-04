@@ -32,6 +32,10 @@ variables:
   pipeline_name:
     description: Retail Lakehouse pipeline name
     default: retail-lakehouse-pipeline
+  
+  order_watermark:
+    description: Maximum expected order event-time delay
+    default: "7 days"
 
 targets:
   dev:

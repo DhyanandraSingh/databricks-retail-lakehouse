@@ -18,9 +18,16 @@ resources:
         retail.source_volume: ${var.source_volume}
         retail.environment: ${var.environment}
         retail.pipeline_path: ${workspace.file_path}/src/pipelines
+        retail.order_watermark: ${var.order_watermark}
       libraries:
         - file:
             path: ../src/pipelines/bronze/customers.py
 
         - file:
             path: ../src/pipelines/bronze/orders.py
+
+        - file:
+            path: ../src/pipelines/silver/dim_customers.py
+
+        - file:
+            path: ../src/pipelines/silver/fact_orders.py
