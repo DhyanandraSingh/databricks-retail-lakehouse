@@ -1,0 +1,111 @@
+resources:
+  jobs:
+    retail_job:
+      name: retail-lakehouse-job
+
+      max_concurrent_runs: 1
+
+      # OPTION 1: Scheduled execution
+      # Daily at 06:00 AM IST
+      #
+      # schedule:
+      #   quartz_cron_expression: "0 0 6 * * ?"
+      #   timezone_id: Asia/Kolkata
+      #   pause_status: PAUSED
+
+      # OPTION 2: File arrival execution
+      trigger:
+        pause_status: UNPAUSED
+        file_arrival:
+          url: ${var.source_volume}/orders/
+          min_time_between_triggers_seconds: 300
+          wait_after_last_change_seconds: 60
+      
+      # Add notifications here
+      email_notifications:
+        on_failure:
+          - "dhyanandra.ind@gmail.com"
+        on_success:
+          - "dhyanandra.ind@gmail.com"
+
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog_name}
+
+        - name: environment
+          default: ${var.environment}
+        
+        - name: generate_summary
+          default: "true"
+      tasks:
+        - task_key: execute_pipeline
+
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          timeout_seconds: 1800
+          retry_on_timeout: false
+
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.retail_pipeline.id}
+            full_refresh: false
+        
+        - task_key: validate_data
+
+          depends_on:
+            - task_key: execute_pipeline
+
+          run_if: ALL_SUCCESS
+
+          timeout_seconds: 600
+          max_retries: 0
+
+          notebook_task:
+            notebook_path: ../src/validation/validate_pipeline.py
+
+            base_parameters:
+              catalog_name: "{{job.parameters.catalog_name}}"
+        
+        - task_key: check_summary_required
+          depends_on:
+            - task_key: validate_data
+
+          condition_task:
+            op: EQUAL_TO
+            left: "{{job.parameters.generate_summary}}"
+            right: "true"
+
+        - task_key: execution_summary
+          
+          depends_on:
+            - task_key: check_summary_required
+              outcome: "true"
+        
+          run_if: ALL_SUCCESS
+
+          notebook_task:
+            notebook_path: ../src/monitoring/execution_summary.py
+
+            base_parameters:
+              job_run_id: "{{job.run_id}}"
+              job_name: "{{job.name}}"
+              environment: "{{job.parameters.environment}}"
+
+        - task_key: monitor_datasets
+
+          depends_on:
+            - task_key: validate_data
+
+          for_each_task:
+            inputs: '["bronze.customers", "bronze.orders", "silver.dim_customers", "silver.fact_orders", "gold.daily_sales"]'
+
+            concurrency: 2
+
+            task:
+              task_key: monitor_dataset
+
+              notebook_task:
+                notebook_path: ../src/monitoring/monitor_dataset.py
+
+                base_parameters:
+                  catalog_name: "{{job.parameters.catalog_name}}"
+                  dataset_name: "{{input}}"
