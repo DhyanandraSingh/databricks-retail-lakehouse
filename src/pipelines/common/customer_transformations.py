@@ -3,7 +3,6 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 from .transformations import (
-    add_processing_timestamp,
     standardize_strings,
 )
 
@@ -29,7 +28,6 @@ def transform_customers(df: DataFrame) -> DataFrame:
     window = Window.partitionBy("customer_id").orderBy(
         F.col("updated_at").desc_nulls_last(),
         F.col("_source_modified_at").desc_nulls_last(),
-        F.col("_ingested_at").desc_nulls_last(),
     )
 
     df = (
@@ -38,4 +36,4 @@ def transform_customers(df: DataFrame) -> DataFrame:
         .drop("_row_number")
     )
 
-    return add_processing_timestamp(df)
+    return df

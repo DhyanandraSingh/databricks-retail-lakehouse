@@ -31,3 +31,6 @@ resources:
 
         - file:
             path: ../src/pipelines/silver/fact_orders.py
+            
+        - file:
+            path: ../src/pipelines/gold/daily_sales.py

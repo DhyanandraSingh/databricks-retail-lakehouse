@@ -52,4 +52,7 @@ def customers():
         .load(f"{source_volume}/customers/customers.csv")
     )
 
-    return add_ingestion_metadata(df)
+    return add_ingestion_metadata(
+        df,
+        include_ingestion_timestamp=False,
+    )
